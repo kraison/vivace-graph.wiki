@@ -3,7 +3,8 @@
 Basic usage:
 
 ```(ql:quickload :graph-db)
-(in-package :graph-db)
+(ql:quickload :graph-db)
+(use-package :graph-db)
 
 (defvar *graph-name* :test-graph)
 (defvar *graph-path* "/var/tmp/test-graph/")
