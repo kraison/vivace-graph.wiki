@@ -153,4 +153,14 @@ Basic usage:
            :vertex (lookup-customer-by-email "joe@blow.com")
            :direction :out)
 
-(close-graph *graph*)```
+(with-transaction ()
+  (let ((customer (lookup-customer-by-email "joe@blow.com")))
+    (setf (middle-name customer) "Tim")
+    (setq customer (save customer))))
+
+(close-graph *graph*)
+
+(setq *graph* (open-graph *graph-path*))
+...
+(close-graph *graph*)
+```
