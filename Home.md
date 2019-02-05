@@ -161,7 +161,7 @@ Basic usage:
            :direction :out)
 
 (with-transaction ()
-  (let ((customer (lookup-customer-by-email "joe@blow.com")))
+  (let ((customer (copy (lookup-customer-by-email "joe@blow.com"))))
     (setf (middle-name customer) "Tim")
     (setq customer (save customer))))
 
