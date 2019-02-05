@@ -160,7 +160,7 @@ Basic usage:
 
 (close-graph *graph*)
 
-(setq *graph* (open-graph *graph-path*))
+(setq *graph* (open-graph *graph-name* *graph-path*))
 ...
 (close-graph *graph*)
 ```
