@@ -54,30 +54,33 @@ Basic usage:
 (setq *graph* (make-graph *graph-name* *graph-path*))
 
 ;;; Indexes
-;; This will index both customers and people
-(def-view last-name :lessp (person :test-graph)
-  (:map
-   (lambda (person)
-     (when (last-name person)
-       (yield (last-name person) nil)))))
+(defun load-graph-views ()
+  ;; This will index both customers and people
+  (def-view last-name :lessp (person :test-graph)
+    (:map
+     (lambda (person)
+       (when (last-name person)
+         (yield (last-name person) nil)))))
 
-;; This will only index customers
-(def-view email :lessp (customer :test-graph)
-  (:map
-   (lambda (customer)
-     (when (email customer)
-       (yield (email customer) nil)))))
+  ;; This will only index customers
+  (def-view email :lessp (customer :test-graph)
+    (:map
+      (lambda (customer)
+        (when (email customer)
+          (yield (email customer) nil)))))
 
-;; Example of a map-reduce view
-(def-view popularity :greaterp (likes :test-graph)
-  (:map
-   (lambda (like-edge)
-     (yield (string-id (to like-edge)) 1)))
-  (:reduce
-   (lambda (keys values)
-     (declare (ignore keys))
-     (apply '+ values))))
+  ;; Example of a map-reduce view
+  (def-view popularity :greaterp (likes :test-graph)
+    (:map
+      (lambda (like-edge)
+        (yield (string-id (to like-edge)) 1)))
+    (:reduce
+      (lambda (keys values)
+        (declare (ignore keys))
+        (apply '+ values))))
+)
 
+(load-graph-views)
 
 (defun lookup-people-by-last-name (last-name)
   (let ((people (invoke-graph-view 'person 'last-name :key last-name)))
@@ -167,9 +170,17 @@ Basic usage:
     (setf (middle-name customer) "Tim")
     (setq customer (save customer))))
 
-(close-graph *graph*)
+(close-graph *graph* :snapshot-p t)
 
-(setq *graph* (open-graph *graph-name* *graph-path*))
-...
-(close-graph *graph*)
+;;  Create a blank graph and restore from txn log
+(setq *graph* (make-graph *graph-name*
+                          “/var/tmp/new-graph/“
+                          :buffer-pool-p t))
+(graph-db:replay *graph*
+                  (format nil "~A/txn-log/" *graph-path*)
+                  *graph-name*)
+(load-graph-views)
+(log:info "Done loading graph views.")
+
+(close-graph *graph* :snapshot-p nil)
 ```
