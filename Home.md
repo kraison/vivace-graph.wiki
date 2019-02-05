@@ -160,6 +160,8 @@ Basic usage:
            :vertex (lookup-customer-by-email "joe@blow.com")
            :direction :out)
 
+;; Modifying a node requires copying and then saving that node. 
+;; (save ...) returns the new revision of the node.
 (with-transaction ()
   (let ((customer (copy (lookup-customer-by-email "joe@blow.com"))))
     (setf (middle-name customer) "Tim")
