@@ -6,6 +6,8 @@ VG takes design inspiration from CouchDB, neo4j and AllegroGraph. It implements 
 
 It currently only works with SBCL versions >= 1.045 and Clozure CL, though it would not take much work to port it to other Common Lisp implementations. A port to ECL has been started and can be found in the ecl-port branch.
 
+See `rest.lisp` for a simple REST interface.
+
 Basic usage:
 
 ```(ql:quickload :graph-db)
