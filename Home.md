@@ -6,10 +6,10 @@ a rule system built in, in one Common Lisp library. The graph lives in
 the engine's own memory-mapped files; there is no other database
 underneath.
 
-**Current release: [5.2.1](https://github.com/kraison/vivace-graph/releases/tag/v5.2.1).**
+**Current release: [5.3.1](https://github.com/kraison/vivace-graph/releases/tag/v5.3.1).**
 
 This wiki is this one page. The documentation is on the website, built
-from the v5.2.1 tag, and in the repository.
+from the v5.3.1 tag, and in the repository.
 
 ## On the website
 
@@ -28,10 +28,10 @@ from the v5.2.1 tag, and in the repository.
 
 ## In the repository
 
-- [The source at v5.2.1](https://github.com/kraison/vivace-graph/tree/v5.2.1)
+- [The source at v5.3.1](https://github.com/kraison/vivace-graph/tree/v5.3.1)
 - [Issues](https://github.com/kraison/vivace-graph/issues): report a bug or ask a question.
-- [Running the tests](https://github.com/kraison/vivace-graph/blob/v5.2.1/tests/README.md)
-- [Notes for contributors](https://github.com/kraison/vivace-graph/blob/v5.2.1/docs/codebase-notes.md)
+- [Running the tests](https://github.com/kraison/vivace-graph/blob/v5.3.1/tests/README.md)
+- [Notes for contributors](https://github.com/kraison/vivace-graph/blob/v5.3.1/docs/codebase-notes.md)
 
 The website's deploy writes this page at each release, so an edit made
 here is lost at the next one. Change
